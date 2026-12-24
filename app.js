@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 // 1) Add your Supabase project URL and anon key here (Project Settings > API).
 const SUPABASE_URL = "https://ryvzvxyuatyliwbubdhj.supabase.co";
-const SUPABASE_ANON_KEY = "તમારી_Publishable_Key";
+const SUPABASE_ANON_KEY = "sb_publishable_HkmZGtQ7h-_VzBw90_fnXQ_SbmVu798";
 const RAZORPAY_KEY_ID = "PASTE_RAZORPAY_KEY_ID";
 
 const configured = !SUPABASE_URL.startsWith("PASTE_") && !SUPABASE_ANON_KEY.startsWith("PASTE_");
