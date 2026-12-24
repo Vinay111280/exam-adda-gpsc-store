@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b55">
+  <title>Exam Adda GPSC | Book Store</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">EA</span><span>EXAM ADDA <b>GPSC</b><small>BOOK STORE</small></span></a>
+  <nav><a href="#books">Books</a><a href="#about">About</a><button id="cart-open" class="cart-btn">Cart <span id="cart-count">0</span></button><button id="admin-open" class="ghost">Admin</button></nav>
+</header>
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow">YOUR TRUSTED BOOK STORE</p><h1>Prepare Better.<br><em>Achieve More.</em></h1>
+  <p>Competitive exam books, carefully prepared for your next step.</p><a class="primary-link" href="#books">Explore Books <span>→</span></a></div>
+  <div class="hero-art"><div class="book book-back"></div><div class="book book-front"><small>EXAM ADDA GPSC</small><strong>YOUR<br>SUCCESS<br>STARTS HERE</strong><i>LEARN • PRACTICE • ACHIEVE</i></div><div class="round-stamp">STUDY<br>SMART</div></div>
+</section>
+<main>
+  <section id="books" class="section"><div class="section-head"><div><p class="eyebrow">OUR COLLECTION</p><h2>Featured Books</h2></div><span id="book-total" class="muted"></span></div>
+    <div id="book-grid" class="book-grid"><div class="loading">Loading books…</div></div>
+  </section>
+  <section id="about" class="benefits"><div><b>✓</b><span><strong>Quality Study Material</strong><small>Focused on competitive exams</small></span></div><div><b>₹</b><span><strong>Secure Online Payment</strong><small>UPI, cards and net banking</small></span></div><div><b>➜</b><span><strong>Doorstep Delivery</strong><small>Shipping details collected at checkout</small></span></div></section>
+</main>
+<footer><strong>EXAM ADDA GPSC</strong><span>© <span id="year"></span> All rights reserved.</span><small>Orders are confirmed only after successful online payment. Cash on Delivery is not available.</small></footer>
+
+<div id="cart-modal" class="overlay hidden"><div class="modal"><button class="close" data-close="cart-modal">×</button><h2>Your Cart</h2><div id="cart-items"></div><div class="cart-bottom"><strong id="cart-total">Total: ₹0</strong><button id="checkout-start" class="primary">Proceed to Checkout</button></div></div></div>
+
+<div id="checkout-modal" class="overlay hidden"><div class="modal"><button class="close" data-close="checkout-modal">×</button><h2>Delivery Details</h2><p class="muted">Online payment only. COD is not available.</p>
+<form id="checkout-form" class="form">
+  <label>Full name<input name="name" required maxlength="100"></label>
+  <label>Mobile number<input name="phone" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric"></label>
+  <label>Email (optional)<input name="email" type="email"></label>
+  <label>Full delivery address<textarea name="address" required maxlength="500"></textarea></label>
+  <label>City<input name="city" required></label>
+  <label>State<input name="state" value="Gujarat" required></label>
+  <label>PIN code<input name="pincode" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric"></label>
+  <button class="primary full" type="submit">Pay Securely</button>
+  <small class="muted">Your order is confirmed only after the payment is verified by the server.</small>
+</form></div></div>
+
+<div id="admin-modal" class="overlay hidden"><div class="modal wide"><button class="close" data-close="admin-modal">×</button><h2>Store Admin</h2>
+<div id="admin-login"><p class="muted">Sign in with the admin account created in Supabase Authentication.</p><form id="login-form" class="form"><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button class="primary">Sign in</button></form></div>
+<div id="admin-panel" class="hidden"><div class="admin-head"><p>Manage books and orders</p><button id="logout" class="ghost">Sign out</button></div>
+<h3>Add / Update Book</h3><form id="book-form" class="form two-col"><input type="hidden" name="id"><label>Book title<input name="title" required></label><label>Price (₹)<input name="price" type="number" min="1" required></label><label>Short description<input name="description" required></label><label>Cover image URL<input name="image_url" type="url" placeholder="https://..."></label><label>Stock quantity<input name="stock" type="number" min="0" value="20" required></label><label class="check"><input name="active" type="checkbox" checked> Visible in store</label><button class="primary">Save Book</button><button type="button" id="book-reset" class="ghost">Clear</button></form>
+<h3>Books</h3><div id="admin-books" class="admin-list"></div><h3>Orders</h3><div id="admin-orders" class="admin-list"></div></div></div></div>
+<div id="toast" class="toast hidden"></div>
+</body></html>
